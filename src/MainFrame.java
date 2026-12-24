@@ -50,8 +50,22 @@ public class MainFrame extends javax.swing.JFrame {
         cardTimeline = new javax.swing.JPanel();
         lblTimelineTitle = new javax.swing.JLabel();
         scrollTimeline = new javax.swing.JScrollPane();
+        timelinePanel = new TimelinePanel();
         jPanel2 = new javax.swing.JPanel();
+        cardReportFilter = new javax.swing.JPanel();
+        lblRange = new javax.swing.JLabel();
+        txtFromDate = new javax.swing.JTextField();
+        lblTo = new javax.swing.JLabel();
+        txtToDate = new javax.swing.JTextField();
+        btnGenerateReport = new javax.swing.JButton();
+        btnExportCsv = new javax.swing.JButton();
+        lblReportSummary = new javax.swing.JLabel();
+        cardChart = new javax.swing.JPanel();
+        lblReportTableTitle = new javax.swing.JLabel();
+        scrollReportTable = new javax.swing.JScrollPane();
+        tblReport = new javax.swing.JTable();
         jPanel3 = new javax.swing.JPanel();
+        cardRulesTop = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -175,6 +189,11 @@ public class MainFrame extends javax.swing.JFrame {
         lblTimelineTitle.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblTimelineTitle.setText("Activity Timeline");
         cardTimeline.add(lblTimelineTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 250, 25));
+
+        timelinePanel.setBackground(new java.awt.Color(248, 250, 252));
+        timelinePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        scrollTimeline.setViewportView(timelinePanel);
+
         cardTimeline.add(scrollTimeline, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 50, 550, 365));
 
         jPanel1.add(cardTimeline, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 10, 580, 430));
@@ -183,10 +202,82 @@ public class MainFrame extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(241, 245, 249));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        cardReportFilter.setBackground(new java.awt.Color(226, 232, 240));
+        cardReportFilter.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblRange.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        lblRange.setText("DATE RANGE");
+        cardReportFilter.add(lblRange, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 120, 15));
+
+        txtFromDate.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtFromDate.setText("2026-11-01");
+        cardReportFilter.add(txtFromDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 35, 140, 38));
+
+        lblTo.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        lblTo.setText("TO");
+        cardReportFilter.add(lblTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 45, 30, 20));
+
+        txtToDate.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtToDate.setText("2026-11-25");
+        cardReportFilter.add(txtToDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(205, 35, 140, 38));
+
+        btnGenerateReport.setBackground(new java.awt.Color(37, 99, 235));
+        btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGenerateReport.setForeground(java.awt.Color.white);
+        btnGenerateReport.setText("GENERATE REPORT");
+        cardReportFilter.add(btnGenerateReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 35, 170, 38));
+
+        btnExportCsv.setBackground(new java.awt.Color(22, 163, 74));
+        btnExportCsv.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnExportCsv.setForeground(java.awt.Color.white);
+        btnExportCsv.setText("EXPORT CSV");
+        cardReportFilter.add(btnExportCsv, new org.netbeans.lib.awtextra.AbsoluteConstraints(555, 35, 150, 38));
+
+        lblReportSummary.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblReportSummary.setText("Total Active: 0h | Focus: 0%");
+        cardReportFilter.add(lblReportSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 45, 160, 20));
+
+        jPanel2.add(cardReportFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 890, 90));
+
+        cardChart.setBackground(java.awt.Color.white);
+        cardChart.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.white));
+        cardChart.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblReportTableTitle.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblReportTableTitle.setText("App Breakdown");
+        cardChart.add(lblReportTableTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 15, 200, 25));
+
+        tblReport.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "App", "Time", "Percentage", "Switches"
+            }
+        ));
+        tblReport.setGridColor(new java.awt.Color(226, 232, 240));
+        tblReport.setRowHeight(28);
+        tblReport.setSelectionBackground(new java.awt.Color(191, 219, 254));
+        scrollReportTable.setViewportView(tblReport);
+
+        cardChart.add(scrollReportTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 50, 470, 265));
+
+        jPanel2.add(cardChart, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 500, 330));
+
         tabMain.addTab("Reports", jPanel2);
 
         jPanel3.setBackground(new java.awt.Color(241, 245, 249));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        cardRulesTop.setBackground(java.awt.Color.white);
+        cardRulesTop.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.white));
+        cardRulesTop.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel3.add(cardRulesTop, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 890, 300));
+
         tabMain.addTab("Rules", jPanel3);
 
         jPanel4.setBackground(new java.awt.Color(241, 245, 249));
@@ -236,7 +327,12 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnExportCsv;
+    private javax.swing.JButton btnGenerateReport;
     private javax.swing.JButton btnRefreshToday;
+    private javax.swing.JPanel cardChart;
+    private javax.swing.JPanel cardReportFilter;
+    private javax.swing.JPanel cardRulesTop;
     private javax.swing.JPanel cardSummary;
     private javax.swing.JPanel cardTimeline;
     private javax.swing.JPanel headerPanel;
@@ -257,12 +353,21 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblIdleCaption;
     private javax.swing.JLabel lblIdleVal;
     private javax.swing.JLabel lblLiveStatus;
+    private javax.swing.JLabel lblRange;
+    private javax.swing.JLabel lblReportSummary;
+    private javax.swing.JLabel lblReportTableTitle;
     private javax.swing.JLabel lblSwitchCaption;
     private javax.swing.JLabel lblSwitchVal;
     private javax.swing.JLabel lblTimelineTitle;
+    private javax.swing.JLabel lblTo;
     private javax.swing.JLabel lblTodayTitle;
     private javax.swing.JPanel mainPanel;
+    private javax.swing.JScrollPane scrollReportTable;
     private javax.swing.JScrollPane scrollTimeline;
     private javax.swing.JTabbedPane tabMain;
+    private javax.swing.JTable tblReport;
+    private javax.swing.JPanel timelinePanel;
+    private javax.swing.JTextField txtFromDate;
+    private javax.swing.JTextField txtToDate;
     // End of variables declaration//GEN-END:variables
 }
